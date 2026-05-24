@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomNavShell"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/bottom_nav_shell_height"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:elevation="8dp">
+
+    <LinearLayout
+        android:id="@+id/bottomNavBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_nav_height"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_bottom_nav"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_md">
+
+            <FrameLayout
+                android:id="@+id/navHomeContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:id="@+id/navHome"
+                    android:layout_width="@dimen/bottom_nav_icon_size"
+                    android:layout_height="@dimen/bottom_nav_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/tab_home"
+                    android:src="@drawable/ic_home"
+                    app:tint="@color/primary" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/navRecordsContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:id="@+id/navRecords"
+                    android:layout_width="@dimen/bottom_nav_icon_size"
+                    android:layout_height="@dimen/bottom_nav_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/tab_stats"
+                    android:src="@drawable/ic_records"
+                    app:tint="@color/nav_inactive" />
+            </FrameLayout>
+
+            <Space
+                android:layout_width="@dimen/bottom_nav_fab_slot"
+                android:layout_height="1dp" />
+
+            <FrameLayout
+                android:id="@+id/navNotificationsContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:id="@+id/navNotifications"
+                    android:layout_width="@dimen/bottom_nav_icon_size"
+                    android:layout_height="@dimen/bottom_nav_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/tab_notifications"
+                    android:src="@drawable/ic_notifications"
+                    app:tint="@color/nav_inactive" />
+
+                <View
+                    android:id="@+id/dotNotification"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/dot_red"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/navSettingsContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:id="@+id/navSettings"
+                    android:layout_width="@dimen/bottom_nav_icon_size"
+                    android:layout_height="@dimen/bottom_nav_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/tab_settings"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/nav_inactive" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="@dimen/bottom_nav_fab_lift"
+        android:contentDescription="@string/add_expense_desc"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/primary"
+        app:elevation="8dp"
+        app:fabCustomSize="@dimen/bottom_nav_fab_size"
+        app:maxImageSize="28dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Moni.Fab.Circle"
+        app:tint="@color/white" />
+
+</FrameLayout>

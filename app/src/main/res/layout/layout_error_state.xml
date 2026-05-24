@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    android:id="@+id/errorContainer"
+
+    android:layout_width="match_parent"
+
+    android:layout_height="wrap_content"
+
+    android:gravity="center"
+
+    android:orientation="vertical"
+
+    android:padding="@dimen/spacing_xl"
+
+    android:visibility="gone">
+
+
+
+    <ImageView
+
+        android:layout_width="56dp"
+
+        android:layout_height="56dp"
+
+        android:alpha="0.8"
+
+        android:contentDescription="@string/error_state_desc"
+
+        android:src="@drawable/ic_error"
+
+        app:tint="@color/error" />
+
+
+
+    <TextView
+
+        android:id="@+id/txtErrorMessage"
+
+        android:layout_width="wrap_content"
+
+        android:layout_height="wrap_content"
+
+        android:layout_marginTop="@dimen/spacing_md"
+
+        android:gravity="center"
+
+        android:text="@string/error_load_data"
+
+        android:textAppearance="@style/TextAppearance.Moni.Body"
+
+        android:textColor="@color/text_secondary" />
+
+
+
+    <com.google.android.material.button.MaterialButton
+
+        android:id="@+id/btnRetry"
+
+        style="@style/Widget.Moni.Button.Primary"
+
+        android:layout_width="wrap_content"
+
+        android:layout_height="wrap_content"
+
+        android:layout_marginTop="@dimen/spacing_md"
+
+        android:minWidth="140dp"
+
+        android:text="@string/retry" />
+
+</LinearLayout>
+
+

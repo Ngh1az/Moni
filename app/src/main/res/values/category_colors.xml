@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cat_food">#2BB0ED</color>
+    <color name="cat_transport">#3EBD93</color>
+    <color name="cat_shopping">#F95D3B</color>
+    <color name="cat_entertainment">#9B59B6</color>
+    <color name="cat_bills">#FBBE4A</color>
+    <color name="cat_health">#EF4E4E</color>
+    <color name="cat_education">#0B69A3</color>
+    <color name="cat_other">#9FA8B1</color>
+</resources>

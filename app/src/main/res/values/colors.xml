@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Primary Colors (Figma) -->
+    <color name="primary_light_f">#2BB0ED</color>
+    <color name="primary_dark_f">#0B69A3</color>
+    <color name="primary_brand_f">#F95D3B</color>
+
+    <!-- Mapping to app names -->
+    <color name="primary">#2BB0ED</color>
+    <color name="primary_dark">#0B69A3</color>
+    <color name="primary_accent">#F95D3B</color>
+
+    <!-- Neutrals (Figma) -->
+    <color name="neutral_dark_1">#1F2933</color>
+    <color name="neutral_dark_2">#323F4B</color>
+    <color name="neutral_grey_1">#617D80</color>
+    <color name="neutral_grey_2">#9FA8B1</color>
+    <color name="neutral_grey_3">#B0B8BF</color>
+    <color name="neutral_soft_grey_1">#DCDFE3</color>
+    <color name="neutral_soft_grey_2">#EBEDF0</color>
+    <color name="neutral_soft_grey_3">#FAFAFB</color>
+
+    <!-- App Semantic Colors (Light) -->
+    <color name="bg_main">#FAFAFB</color> <!-- neutral_soft_grey_3 -->
+    <color name="text_main">#1F2933</color> <!-- neutral_dark_1 -->
+    <color name="text_secondary">#617D80</color> <!-- neutral_grey_1 -->
+    <color name="card_bg">#FFFFFF</color> <!-- white -->
+    <color name="input_bg">#EBEDF0</color> <!-- neutral_soft_grey_2 -->
+    <color name="border">#DCDFE3</color> <!-- neutral_soft_grey_1 -->
+
+    <!-- System Colors (Figma) -->
+    <color name="error">#EF4E4E</color>
+    <color name="warning">#FBBE4A</color>
+    <color name="success">#3EBD93</color>
+
+    <!-- Extended palette -->
+    <color name="primary_container">#D6F0FC</color>
+    <color name="on_primary_container">#0B69A3</color>
+    <color name="gradient_start">#2BB0ED</color>
+    <color name="gradient_end">#0B69A3</color>
+    <color name="surface_variant">#F3F4F6</color>
+    <color name="ripple_primary">#332BB0ED</color>
+    <color name="nav_inactive">#9FA8B1</color>
+    <color name="amount_positive">#2BB0ED</color>
+    <color name="expense_amount">#E54D2E</color>
+    <color name="overlay_scrim">#80000000</color>
+
+    <!-- Text on primary gradient cards -->
+    <color name="on_gradient">#FFFFFF</color>
+    <color name="on_gradient_muted">#CCFFFFFF</color>
+    <color name="on_gradient_subtle">#D9FFFFFF</color>
+    <color name="on_gradient_emphasis">#E6FFFFFF</color>
+    <color name="on_gradient_track">#33FFFFFF</color>
+
+</resources>

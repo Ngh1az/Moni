@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- App Semantic Colors (Dark) - Based on Figma Neutrals -->
+    <color name="bg_main">#1F2933</color> <!-- neutral_dark_1 -->
+    <color name="card_bg">#323F4B</color> <!-- neutral_dark_2 -->
+    <color name="text_main">#FAFAFB</color> <!-- neutral_soft_grey_3 -->
+    <color name="text_secondary">#9FA8B1</color> <!-- neutral_grey_2 -->
+    <color name="input_bg">#323F4B</color> <!-- neutral_dark_2 -->
+    <color name="border">#617D80</color> <!-- neutral_grey_1 -->
+
+    <!-- Primary & Status - Slightly adjusted for Dark Mode -->
+    <color name="primary">#2BB0ED</color>
+    <color name="primary_dark">#0B69A3</color>
+    <color name="error">#F87171</color>
+    <color name="warning">#FBBF24</color>
+    <color name="success">#4ADE80</color>
+
+    <color name="primary_accent">#F95D3B</color>
+    <color name="primary_container">#1A3A4F</color>
+    <color name="on_primary_container">#7DD3FC</color>
+    <color name="gradient_start">#2BB0ED</color>
+    <color name="gradient_end">#0B69A3</color>
+    <color name="surface_variant">#3D4A56</color>
+    <color name="ripple_primary">#332BB0ED</color>
+    <color name="nav_inactive">#9FA8B1</color>
+    <color name="amount_positive">#38BDF8</color>
+    <color name="expense_amount">#FB7185</color>
+    <color name="overlay_scrim">#CC000000</color>
+
+    <!-- Text on primary gradient cards -->
+    <color name="on_gradient">#FFFFFF</color>
+    <color name="on_gradient_muted">#CCFFFFFF</color>
+    <color name="on_gradient_subtle">#D9FFFFFF</color>
+    <color name="on_gradient_emphasis">#E6FFFFFF</color>
+    <color name="on_gradient_track">#33FFFFFF</color>
+</resources>

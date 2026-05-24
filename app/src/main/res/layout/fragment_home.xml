@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:layout_width="match_parent"
+
+    android:layout_height="match_parent"
+
+    android:background="@color/bg_main">
+
+
+
+    <com.google.android.material.appbar.AppBarLayout
+
+        android:id="@+id/homeAppBar"
+
+        android:layout_width="match_parent"
+
+        android:layout_height="wrap_content"
+
+        android:background="@android:color/transparent"
+
+        app:elevation="0dp">
+
+
+
+        <LinearLayout
+
+            android:layout_width="match_parent"
+
+            android:layout_height="wrap_content"
+
+            android:orientation="vertical"
+
+            android:paddingHorizontal="@dimen/spacing_md"
+
+            app:layout_scrollFlags="scroll|enterAlways|snap">
+
+
+
+            <com.google.android.material.card.MaterialCardView
+
+                android:id="@+id/cardSummary"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                app:cardBackgroundColor="@android:color/transparent"
+
+                app:cardCornerRadius="@dimen/radius_lg"
+
+                app:cardElevation="0dp">
+
+
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:background="@drawable/bg_gradient_primary"
+
+                    android:orientation="vertical"
+
+                    android:paddingHorizontal="@dimen/spacing_md"
+
+                    android:paddingVertical="14dp">
+
+
+
+                    <TextView
+
+                        android:id="@+id/txtSummaryLabel"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        android:text="@string/month_spending"
+
+                        android:textColor="@color/on_gradient_muted"
+
+                        android:textSize="12sp" />
+
+
+
+                    <TextView
+
+                        android:id="@+id/txtMonthTotal"
+
+                        android:layout_width="match_parent"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_marginTop="4dp"
+
+                        android:maxLines="1"
+
+                        android:text="0 đ"
+
+                        android:textColor="@color/white"
+
+                        android:textSize="28sp"
+
+                        android:textStyle="bold"
+
+                        app:autoSizeMaxTextSize="28sp"
+
+                        app:autoSizeMinTextSize="16sp"
+
+                        app:autoSizeStepGranularity="1sp"
+
+                        app:autoSizeTextType="uniform"
+
+                        tools:text="24.041.000 đ" />
+
+
+
+                    <TextView
+
+                        android:id="@+id/txtMonthCount"
+
+                        android:layout_width="match_parent"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_marginTop="6dp"
+
+                        android:maxLines="2"
+
+                        android:textColor="@color/on_gradient_subtle"
+
+                        android:textSize="12sp"
+
+                        tools:text="Thu 40.000.000 đ · Chi 15.959.000 đ" />
+
+
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+
+                        android:id="@+id/progressBudget"
+
+                        android:layout_width="match_parent"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_marginTop="10dp"
+
+                        android:visibility="gone"
+
+                        app:indicatorColor="@color/white"
+
+                        app:trackColor="@color/on_gradient_track"
+
+                        app:trackCornerRadius="4dp"
+
+                        app:trackThickness="4dp"
+
+                        tools:progress="65"
+
+                        tools:visibility="visible" />
+
+
+
+                    <TextView
+
+                        android:id="@+id/txtBudgetHint"
+
+                        android:layout_width="match_parent"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_marginTop="4dp"
+
+                        android:textColor="@color/on_gradient_muted"
+
+                        android:textSize="11sp"
+
+                        android:visibility="gone"
+
+                        tools:text="Đã dùng 8.000.000 đ / 10.000.000 đ"
+
+                        tools:visibility="visible" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+
+            <HorizontalScrollView
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="@dimen/spacing_sm"
+
+                android:clipToPadding="false"
+
+                android:scrollbars="none">
+
+
+
+                <com.google.android.material.chip.ChipGroup
+
+                    android:id="@+id/chipGroupPeriod"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    app:chipSpacingHorizontal="@dimen/spacing_xs"
+
+                    app:selectionRequired="true"
+
+                    app:singleLine="true"
+
+                    app:singleSelection="true" />
+
+            </HorizontalScrollView>
+
+
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="@dimen/spacing_sm"
+
+                android:gravity="center_vertical"
+
+                android:orientation="horizontal">
+
+
+
+                <EditText
+
+                    android:id="@+id/edtSearch"
+
+                    android:layout_width="0dp"
+
+                    android:layout_height="40dp"
+
+                    android:layout_weight="1"
+
+                    android:background="@drawable/bg_input"
+
+                    android:drawableStart="@drawable/ic_search"
+
+                    android:drawablePadding="@dimen/spacing_sm"
+
+                    android:drawableTint="@color/text_secondary"
+
+                    android:hint="@string/search_expense_hint"
+
+                    android:imeOptions="actionSearch"
+
+                    android:inputType="text"
+
+                    android:maxLines="1"
+
+                    android:paddingHorizontal="@dimen/spacing_md"
+
+                    android:textColor="@color/text_main"
+
+                    android:textColorHint="@color/text_secondary"
+
+                    android:textSize="14sp" />
+
+
+
+                <ImageButton
+
+                    android:id="@+id/btnToggleFilters"
+
+                    android:layout_width="40dp"
+
+                    android:layout_height="40dp"
+
+                    android:layout_marginStart="@dimen/spacing_xs"
+
+                    android:background="?attr/selectableItemBackgroundBorderless"
+
+                    android:contentDescription="@string/filter_toggle_desc"
+
+                    android:padding="8dp"
+
+                    android:scaleType="centerInside"
+
+                    android:src="@drawable/ic_filter"
+
+                    app:tint="@color/text_secondary" />
+
+            </LinearLayout>
+
+
+
+            <LinearLayout
+
+                android:id="@+id/layoutFilterPanel"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="@dimen/spacing_xs"
+
+                android:background="@drawable/bg_input"
+
+                android:orientation="vertical"
+
+                android:padding="@dimen/spacing_sm"
+
+                android:visibility="gone"
+
+                tools:visibility="visible">
+
+
+
+                <TextView
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:text="@string/filter_amount_label"
+
+                    android:textAppearance="@style/TextAppearance.Moni.Caption"
+
+                    android:textColor="@color/text_secondary"
+
+                    android:textStyle="bold" />
+
+
+
+                <HorizontalScrollView
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="@dimen/spacing_xs"
+
+                    android:clipToPadding="false"
+
+                    android:scrollbars="none">
+
+
+
+                    <com.google.android.material.chip.ChipGroup
+
+                        android:id="@+id/chipGroupAmount"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        app:chipSpacingHorizontal="@dimen/spacing_xs"
+
+                        app:selectionRequired="true"
+
+                        app:singleLine="true"
+
+                        app:singleSelection="true" />
+
+                </HorizontalScrollView>
+
+
+
+                <TextView
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="@dimen/spacing_sm"
+
+                    android:text="@string/filter_category_label"
+
+                    android:textAppearance="@style/TextAppearance.Moni.Caption"
+
+                    android:textColor="@color/text_secondary"
+
+                    android:textStyle="bold" />
+
+
+
+                <HorizontalScrollView
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="@dimen/spacing_xs"
+
+                    android:clipToPadding="false"
+
+                    android:scrollbars="none">
+
+
+
+                    <com.google.android.material.chip.ChipGroup
+
+                        android:id="@+id/chipGroupCategory"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        app:chipSpacingHorizontal="@dimen/spacing_xs"
+
+                        app:selectionRequired="true"
+
+                        app:singleLine="true"
+
+                        app:singleSelection="true" />
+
+                </HorizontalScrollView>
+
+
+
+                <com.google.android.material.button.MaterialButton
+
+                    android:id="@+id/btnAdvancedFilter"
+
+                    style="@style/Widget.Material3.Button.TextButton"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_gravity="end"
+
+                    android:layout_marginTop="@dimen/spacing_xs"
+
+                    android:minHeight="36dp"
+
+                    android:text="@string/advanced_filter"
+
+                    app:icon="@drawable/ic_filter"
+
+                    app:iconGravity="textStart"
+
+                    app:iconPadding="4dp"
+
+                    app:iconSize="18dp" />
+
+            </LinearLayout>
+
+
+
+            <TextView
+
+                android:id="@+id/txtListTitle"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="@dimen/spacing_sm"
+
+                android:layout_marginBottom="@dimen/spacing_xs"
+
+                android:text="@string/expense_ledger"
+
+                android:textColor="@color/text_secondary"
+
+                android:textSize="13sp"
+
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+
+        android:id="@+id/swipeRefresh"
+
+        android:layout_width="match_parent"
+
+        android:layout_height="match_parent"
+
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+
+
+        <FrameLayout
+
+            android:layout_width="match_parent"
+
+            android:layout_height="match_parent"
+
+            android:paddingHorizontal="@dimen/spacing_md"
+
+            android:paddingBottom="@dimen/spacing_xs">
+
+
+
+            <com.google.android.material.card.MaterialCardView
+
+                android:layout_width="match_parent"
+
+                android:layout_height="match_parent"
+
+                app:cardBackgroundColor="@color/card_bg"
+
+                app:cardCornerRadius="@dimen/radius_lg"
+
+                app:cardElevation="0dp"
+
+                app:strokeColor="@color/border"
+
+                app:strokeWidth="1dp">
+
+
+
+                <androidx.recyclerview.widget.RecyclerView
+
+                    android:id="@+id/recyclerExpenses"
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="match_parent"
+
+                    android:clipToPadding="false"
+
+                    android:nestedScrollingEnabled="true"
+
+                    android:paddingHorizontal="@dimen/spacing_md"
+
+                    android:paddingTop="@dimen/spacing_sm"
+
+                    android:paddingBottom="@dimen/spacing_md"
+
+                    android:scrollbars="vertical" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+
+            <ProgressBar
+
+                android:id="@+id/progressList"
+
+                android:layout_width="wrap_content"
+
+                android:layout_height="wrap_content"
+
+                android:layout_gravity="center"
+
+                android:indeterminateTint="@color/primary"
+
+                android:visibility="gone" />
+
+
+
+            <include
+
+                android:id="@+id/errorInclude"
+
+                layout="@layout/layout_error_state"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_gravity="center" />
+
+
+
+            <LinearLayout
+
+                android:id="@+id/layoutEmpty"
+
+                android:layout_width="wrap_content"
+
+                android:layout_height="wrap_content"
+
+                android:layout_gravity="center"
+
+                android:gravity="center"
+
+                android:orientation="vertical"
+
+                android:padding="@dimen/spacing_lg"
+
+                android:visibility="gone">
+
+
+
+                <ImageView
+
+                    android:layout_width="56dp"
+
+                    android:layout_height="56dp"
+
+                    android:alpha="0.7"
+
+                    android:contentDescription="@string/empty_expenses_title"
+
+                    android:src="@drawable/ic_empty_wallet" />
+
+
+
+                <TextView
+
+                    android:id="@+id/txtEmpty"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="@dimen/spacing_sm"
+
+                    android:gravity="center"
+
+                    android:text="@string/empty_expenses"
+
+                    android:textAppearance="@style/TextAppearance.Moni.Body"
+
+                    android:textColor="@color/text_secondary" />
+
+
+
+                <TextView
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="@dimen/spacing_xs"
+
+                    android:gravity="center"
+
+                    android:text="@string/empty_expenses_hint"
+
+                    android:textAppearance="@style/TextAppearance.Moni.Caption" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

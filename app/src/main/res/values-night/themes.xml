@@ -1,0 +1,27 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Moni" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorSecondary">@color/primary_accent</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/bg_main</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_main</item>
+        <item name="android:statusBarColor">@color/bg_main</item>
+        <item name="android:navigationBarColor">@color/card_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="materialButtonStyle">@style/Widget.Moni.Button.Primary</item>
+        <item name="textInputStyle">@style/Widget.Moni.TextInput</item>
+    </style>
+
+    <style name="Theme.Moni.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/primary_container</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_moni_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/card_bg</item>
+        <item name="postSplashScreenTheme">@style/Theme.Moni</item>
+    </style>
+
+    <style name="Theme.Moni" parent="Base.Theme.Moni" />
+</resources>
