@@ -27,4 +27,10 @@ public interface TransactionDao {
 
     @Query("DELETE FROM transactions WHERE id = :id")
     void deleteById(String id);
+
+    @Query("DELETE FROM transactions")
+    void deleteAll();
+
+    @Query("SELECT * FROM transactions WHERE syncStatus = :synced")
+    List<TransactionEntity> getSynced(String synced);
 }

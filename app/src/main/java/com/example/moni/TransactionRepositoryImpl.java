@@ -11,6 +11,9 @@ import com.example.moni.db.TransactionDao;
 import com.example.moni.db.TransactionEntity;
 import com.example.moni.db.TransactionMapper;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -44,17 +47,38 @@ public final class TransactionRepositoryImpl implements TransactionRepository {
     }
 
     @Override
+    public void clearLocalDataSync(Context context) {
+        Context appContext = context.getApplicationContext();
+        try {
+            diskExecutor.submit(() -> {
+                MoniDatabase.get(appContext).transactionDao().deleteAll();
+                NoteLocalCache.clear(appContext);
+            }).get();
+        } catch (Exception ignored) {
+            // Best-effort wipe before account switch
+        }
+        memoryCache = new ArrayList<>();
+        memoryWarm = false;
+        lastUpdatedMs = 0;
+    }
+
+    @Override
     public List<NoteItem> loadOffline(Context context) {
         ensureMigrated(context);
+        String currentUid = currentUserId();
+        if (currentUid == null) {
+            return new ArrayList<>();
+        }
         if (memoryWarm) {
-            return copy(memoryCache);
+            return filterForUser(copy(memoryCache), currentUid);
         }
         List<NoteItem> loaded = TransactionMapper.toNoteItems(
                 MoniDatabase.get(context).transactionDao()
                         .getAllActive(SyncStatus.PENDING_DELETE));
-        memoryCache = copy(loaded);
+        List<NoteItem> filtered = filterForUser(loaded, currentUid);
+        memoryCache = copy(filtered);
         memoryWarm = true;
-        return copy(loaded);
+        return copy(filtered);
     }
 
     @Override
@@ -266,5 +290,24 @@ public final class TransactionRepositoryImpl implements TransactionRepository {
 
     private static List<NoteItem> copy(List<NoteItem> source) {
         return source != null ? new ArrayList<>(source) : new ArrayList<>();
+    }
+
+    private static String currentUserId() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        return user != null ? user.getUid() : null;
+    }
+
+    private static List<NoteItem> filterForUser(List<NoteItem> items, String currentUid) {
+        List<NoteItem> filtered = new ArrayList<>();
+        if (items == null) {
+            return filtered;
+        }
+        for (NoteItem item : items) {
+            String ownerId = item.getUserId();
+            if (ownerId == null || ownerId.isEmpty() || currentUid.equals(ownerId)) {
+                filtered.add(item);
+            }
+        }
+        return filtered;
     }
 }

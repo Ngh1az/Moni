@@ -448,6 +448,9 @@ public class SettingsFragment extends Fragment {
 
     private void logout() {
 
+        TransactionRepositoryImpl.getInstance().clearLocalDataSync(requireContext());
+        SessionPrefs.clearLastUserId(requireContext());
+
         FirebaseAuth.getInstance().signOut();
 
         TokenHolder.clear();

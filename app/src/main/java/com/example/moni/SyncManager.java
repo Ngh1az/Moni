@@ -139,6 +139,18 @@ public final class SyncManager {
                 pendingLocalIds.add(pending.id);
             }
 
+            Set<String> serverIds = new HashSet<>();
+            for (NoteItem item : serverItems) {
+                if (item.getId() != null) {
+                    serverIds.add(item.getId());
+                }
+            }
+            for (TransactionEntity synced : dao.getSynced(SyncStatus.SYNCED)) {
+                if (!serverIds.contains(synced.id) && !pendingLocalIds.contains(synced.id)) {
+                    dao.deleteById(synced.id);
+                }
+            }
+
             for (NoteItem item : serverItems) {
                 if (item.getId() == null) {
                     continue;

@@ -35,6 +35,13 @@ public final class AuthSession {
             return;
         }
 
+        String uid = user.getUid();
+        String lastUid = SessionPrefs.getLastUserId(activity);
+        if (lastUid != null && !lastUid.equals(uid)) {
+            TransactionRepositoryImpl.getInstance().clearLocalDataSync(activity);
+        }
+        SessionPrefs.setLastUserId(activity, uid);
+
         user.getIdToken(false).addOnCompleteListener(cachedTask -> {
             if (activity.isFinishing() || activity.isDestroyed()) {
                 return;

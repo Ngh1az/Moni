@@ -47,4 +47,6 @@ public interface TransactionRepository {
     boolean isSameData(List<NoteItem> left, List<NoteItem> right);
 
     void invalidateCache();
+
+    void clearLocalDataSync(Context context);
 }

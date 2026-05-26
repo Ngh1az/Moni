@@ -29,6 +29,10 @@ public final class NoteLocalCache {
         return list != null ? list : new ArrayList<>();
     }
 
+    public static void clear(Context context) {
+        prefs(context).edit().remove(KEY_JSON).apply();
+    }
+
     private static SharedPreferences prefs(Context context) {
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
